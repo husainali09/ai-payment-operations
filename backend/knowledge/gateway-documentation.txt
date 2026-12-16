@@ -1,0 +1,29 @@
+Payment Gateway Integration Guide (internal, simulated gateways)
+
+1. Gateways we use
+We accept UPI payments through three gateways:
+- GW001 Google Pay (code GPAY). Typical success rate above 98 percent, average latency around 300 ms.
+- GW002 PhonePe (code PHONEPE). Normally healthy, but it has periods of high latency and intermittent timeouts. When PhonePe reports health DEGRADED, expect more GATEWAY_TIMEOUT failures and payments stuck in PENDING.
+- GW003 Paytm (code PAYTM). Typical success rate around 97 percent, average latency around 400 ms.
+
+2. Gateway health states
+Each gateway reports a health value:
+- UP: operating normally. Failures are usually caused by the payer (for example insufficient funds) rather than the gateway.
+- DEGRADED: the gateway is reachable but slow or partly failing. Timeouts and delayed confirmations are expected. Do not ask customers to retry repeatedly while a gateway is degraded; suggest another UPI app instead.
+- DOWN: the gateway is not accepting payments. Route customers to another gateway.
+
+3. Gateway response codes
+The gateway answers every status check with a response code:
+- 00: Payment completed successfully. The customer has been charged.
+- 01: Payment is awaiting confirmation. The bank has not yet confirmed the debit. This is not a failure.
+- U30: Payment failed at gateway. Check the failure reason for the detail (for example GATEWAY_TIMEOUT or INSUFFICIENT_FUNDS).
+
+4. Our status vs the gateway status
+Our internal status should match what the gateway reports:
+- Internal SUCCESS should match gateway SUCCESS (code 00).
+- Internal FAILED should match gateway FAILED (code U30).
+- Internal PENDING and PROCESSING both match gateway PENDING (code 01).
+If they do not match (for example we show FAILED but the gateway says SUCCESS), this is a status mismatch. Open an investigation ticket with category STATUS_MISMATCH and do not tell the customer the payment failed until the mismatch is resolved.
+
+5. Gateway reference
+A gateway reference (for example GP123456 for Google Pay, PP112233 for PhonePe, PT987654 for Paytm) is assigned when the gateway accepts the payment request. A failed payment with no gateway reference usually never reached the bank, so the customer was not charged.

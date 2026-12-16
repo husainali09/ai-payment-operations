@@ -1,0 +1,30 @@
+Refund Policy
+
+1. When a refund is allowed
+A refund can be given only for a payment with status SUCCESS, because only a successful payment charged the customer. Failed payments are never refunded: the money did not leave the customer's account, or the bank reverses it automatically. Pending or processing payments cannot be refunded until they reach a final status.
+
+Valid reasons for a refund:
+- The order was cancelled after the payment succeeded.
+- The customer was charged twice (duplicate charge). Refund the later payment.
+- Goods were returned. A partial refund of the returned items' value is allowed.
+- The service was not delivered.
+
+Not valid reasons:
+- The order was delivered and the customer changed their mind after the return window (7 days).
+- The payment failed (nothing to refund).
+
+2. Amount rules
+- The refund amount must be greater than zero and cannot be more than the original payment amount.
+- Partial refunds are allowed, for example when one item of a larger order is returned.
+- Only one refund is allowed per transaction. A second refund for the same transaction is a duplicate and must be refused.
+
+3. Approval (human in the loop)
+Every refund needs approval by an operations employee. The AI assistant may prepare a refund request with a reason, but it can never approve or execute a refund. The employee reviews the transaction, the amount and the reason, then approves or rejects it. A rejection must include a reason.
+
+4. Timelines
+- After approval, the refund is executed immediately in our system.
+- UPI refunds normally reach the customer's bank account within 5 to 7 working days.
+- Tell the customer the refund reference so they can follow up with their bank.
+
+5. Refund statuses
+PENDING_APPROVAL (waiting for an employee), APPROVED, EXECUTED (refund sent, with a refund reference), REJECTED (with a reason), FAILED (approved but could not be executed).

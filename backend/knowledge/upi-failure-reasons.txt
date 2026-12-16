@@ -1,0 +1,22 @@
+Common UPI Payment Failure Reasons
+
+GATEWAY_TIMEOUT
+What it means: the payment gateway did not get a response from the bank or the UPI network in time, so it marked the payment as failed.
+Who is responsible: the gateway or the network, not the customer.
+Was the customer charged: usually no. In rare cases the bank debits the account and the confirmation arrives late. If the customer reports a debit for a timed-out payment, check the gateway status and wait up to 48 hours for an automatic reversal by the bank before taking action.
+What to do: check the gateway's health. If the gateway is DEGRADED (PhonePe often is during peak hours), advise the customer to retry with a different UPI app. If several timeouts happen on the same gateway in a short period, escalate to the gateway with an investigation ticket (category GATEWAY_ISSUE, priority HIGH).
+
+INSUFFICIENT_FUNDS
+What it means: the payer's bank account did not have enough balance for the payment.
+Who is responsible: the customer. The gateway and our system worked correctly.
+Was the customer charged: no.
+What to do: tell the customer politely that the bank declined the payment because of low balance, and ask them to retry after adding funds or to use another account. Do not escalate to the gateway.
+
+Payment stuck in PENDING or PROCESSING
+What it means: the payment request reached the bank but the final confirmation has not arrived yet. Gateway response code 01.
+What to do: do not mark the payment as failed and do not ask the customer to pay again, because that can lead to a duplicate charge. Most pending UPI payments are resolved within 30 minutes; the final limit is 48 hours. If a payment is still pending after 2 hours, re-check with the gateway. If still pending after 48 hours, open a ticket (category GATEWAY_ISSUE).
+
+Other common UPI reasons (for reference)
+- Incorrect UPI PIN: the customer entered a wrong PIN. Customer should retry.
+- Transaction limit exceeded: the bank's daily UPI limit was reached. Customer should retry the next day or use another account.
+- Bank server unavailable: the customer's bank is down. Retry later or use another bank account.

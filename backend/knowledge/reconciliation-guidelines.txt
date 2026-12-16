@@ -1,0 +1,24 @@
+Reconciliation Guidelines
+
+1. What reconciliation means
+Reconciliation is the daily check that our transaction records match the gateway's records and the bank settlement. Every payment must have the same status and amount in all three places.
+
+2. Daily reconciliation process
+Step 1. Export all transactions created the previous day.
+Step 2. For each transaction, compare our status with the gateway status (see the gateway response codes: 00 success, 01 pending, U30 failed).
+Step 3. Compare amounts and gateway references.
+Step 4. Compare the total of SUCCESS payments per gateway with the settlement amount the gateway paid into our account. Settlement for UPI gateways arrives the next working day (T+1).
+Step 5. List every difference as a reconciliation exception.
+
+3. Types of exceptions and what to do
+- Status mismatch: our status differs from the gateway status. Open a ticket with category STATUS_MISMATCH. Our system must be corrected to match the gateway, never the other way round.
+- Missing at gateway: we show SUCCESS but the gateway has no record. Priority HIGH ticket; do not deliver the order until resolved.
+- Missing in our system: the gateway shows a payment we do not have. Create the record after confirming with the gateway.
+- Amount mismatch: the amounts differ. Priority HIGH ticket.
+- Refund mismatch: a refund we executed is not shown by the gateway after 7 working days. Open a ticket with category REFUND_FOLLOW_UP.
+
+4. Stuck payments in reconciliation
+Payments still PENDING at reconciliation time are carried over to the next day. If a payment stays pending for more than 48 hours, treat it as an exception and escalate to the gateway.
+
+5. Who signs off
+The operations lead reviews all exceptions each morning. All tickets from reconciliation must be closed within 3 working days.

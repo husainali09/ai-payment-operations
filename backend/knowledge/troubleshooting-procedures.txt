@@ -1,0 +1,29 @@
+Payment Troubleshooting Procedures for the Operations Team
+
+Procedure 1: A customer says the payment failed
+Step 1. Look up the transaction and confirm its status and failure reason.
+Step 2. Check the gateway status for the transaction to confirm the gateway agrees.
+Step 3. If the reason is INSUFFICIENT_FUNDS, the customer should retry with enough balance. No escalation.
+Step 4. If the reason is GATEWAY_TIMEOUT, check the gateway health. If DEGRADED, suggest another UPI app and consider a ticket.
+Step 5. Check the customer's payment history. Two or more failures in a day suggest a pattern worth a ticket (category CUSTOMER_COMPLAINT).
+
+Procedure 2: A customer says they were charged but the order failed
+Step 1. Look up the transaction. If our status is SUCCESS, the payment went through; check with the order team why the order failed.
+Step 2. If our status is FAILED but the gateway reports SUCCESS, it is a status mismatch. Open a ticket with category STATUS_MISMATCH and priority HIGH.
+Step 3. If both show FAILED, the bank will reverse any debit automatically within 48 hours. Tell the customer this timeline.
+
+Procedure 3: A customer says they were charged twice (duplicate charge)
+Step 1. Look up the customer's payment history.
+Step 2. A duplicate charge is two SUCCESS payments by the same customer, for the same amount, on the same gateway, within 10 minutes of each other.
+Step 3. Treat the earlier payment as the real one and the later one as the duplicate.
+Step 4. Prepare a full refund for the duplicate payment only. It must be approved by an employee before it is executed.
+
+Procedure 4: A payment is stuck in PENDING
+Step 1. Check how long it has been pending using the status history.
+Step 2. Under 2 hours: no action, ask the customer to wait.
+Step 3. Over 2 hours: re-check with the gateway.
+Step 4. Over 48 hours: open a ticket with category GATEWAY_ISSUE.
+Never ask the customer to pay again while a payment is pending.
+
+Procedure 5: Escalating to a gateway
+Escalate with an investigation ticket (category GATEWAY_ISSUE) when: the gateway is DEGRADED and causing timeouts, or three or more payments on the same gateway fail with GATEWAY_TIMEOUT within one hour. Include the transaction ids and the gateway reference in the description.
